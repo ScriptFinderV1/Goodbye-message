@@ -1,0 +1,43 @@
+-- Safe Old Script Notice GUI
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 400, 0, 150)
+frame.Position = UDim2.new(0.5, -200, 0.5, -75)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.BorderSizePixel = 0
+frame.Parent = gui
+
+local corner = Instance.new("UICorner", frame)
+corner.CornerRadius = UDim.new(0, 12)
+
+local label = Instance.new("TextLabel")
+label.Size = UDim2.new(1, -20, 0.7, 0)
+label.Position = UDim2.new(0, 10, 0, 10)
+label.BackgroundTransparency = 1
+label.TextColor3 = Color3.fromRGB(220, 220, 220)
+label.Font = Enum.Font.Gotham
+label.TextSize = 16
+label.TextWrapped = true
+label.Text = "This script is old, get a new one in the Discord community\nDiscord link: https://discord.gg/W6xQFhNR3p"
+label.Parent = frame
+
+local copyBtn = Instance.new("TextButton")
+copyBtn.Size = UDim2.new(0, 150, 0, 40)
+copyBtn.Position = UDim2.new(0.5, -75, 0.75, 0)
+copyBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+copyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+copyBtn.Text = "Copy Discord Link"
+copyBtn.Font = Enum.Font.Gotham
+copyBtn.TextSize = 16
+copyBtn.Parent = frame
+
+copyBtn.MouseButton1Click:Connect(function()
+	-- Safe approach: just highlight and instruct user to copy manually
+	setclipboard("https://discord.gg/W6xQFhNR3p") -- Roblox allows setclipboard only in Studio/Exploit environments
+	copyBtn.Text = "Link Copied! (if allowed)"
+end)
